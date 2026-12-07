@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing Modules — five comprehensive study modules with notes, examples, and key concepts.">
+  <title>Modules — Cloud Library</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cloud.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+
+<body>
+
+  <!-- Page Load Overlay -->
+  <div id="page-load-overlay" class="page-load-overlay">
+    <span class="wand-icon">🪄</span>
+  </div>
+
+  <!-- Magical Background -->
+  <div id="magical-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="../index.html" class="brand">
+      <img src="../images/college-logo.png" alt="College Logo" class="nav-logo">
+      Cloud Library
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links compact" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html" class="active">Cloud Computing</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+          Subjects <span class="caret">▾</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html">☁️ Cloud Computing</a></li>
+          <li><a href="../data-science/index.html">🔬 Data Science</a></li>
+          <li><a href="../subjects.html">📚 All Subjects</a></li>
+        </ul>
+      </li>
+      <li><a href="hackathon.html">Hackathon</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills Learn</a></li>
+      <li><a href="careers.html">Careers</a></li>
+    </ul>
+    <a href="about.html" class="nav-profile-pic" title="About Me">
+      <img src="../images/profile.jpeg" alt="Profile" id="nav-profile-img">
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>☁️ Cloud Computing Modules</h1>
+    <p>"Every great cloud architect starts with a solid foundation."</p>
+    <div class="divider"><span>☁️</span></div>
+  </section>
+
+  <!-- Modules List -->
+  <div class="modules-container">
+
+    <!-- ===== STUDY PLAN ===== -->
+    <div class="module-box reveal" id="syllabus" style="border-color: rgba(211,166,37,0.4); margin-bottom: 2.5rem;">
+      <div class="module-box-header" onclick="toggleModule(this)"
+        style="background: linear-gradient(90deg, rgba(211,166,37,0.12) 0%, transparent 100%);">
+        <h3>📘 Course Map & Study Plan</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <p>This cloud computing library is organised into <strong>five modules</strong> that move from the basics
+            of cloud service models to building and operating cloud-native applications. Each module takes about one
+            week and includes key concepts, real provider examples, and short commands you can practise on a free tier.
+          </p>
+          <h4>Learning path</h4>
+          <ul>
+            <li><strong>Module 1:</strong> Cloud Foundations &amp; Service Models</li>
+            <li><strong>Module 2:</strong> Virtualization &amp; Compute</li>
+            <li><strong>Module 3:</strong> Cloud Storage &amp; Databases</li>
+            <li><strong>Module 4:</strong> Cloud Networking &amp; Security</li>
+            <li><strong>Module 5:</strong> DevOps, Serverless &amp; Cloud Native</li>
+          </ul>
+          <h4>What you need</h4>
+          <ul>
+            <li>A free-tier account on AWS, Azure, or Google Cloud</li>
+            <li>Basic Linux commands and networking knowledge</li>
+            <li>Git, a code editor, and optionally Docker Desktop</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Beginner friendly</span>
+            <span class="pill green">Hands-on labs</span>
+            <span class="pill blue">5 modules</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 1 -->
+    <div class="module-box reveal open" id="module-1">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🌩️ Module 1 — Cloud Foundations &amp; Service Models</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>What is cloud computing?</h4>
+          <p>Cloud computing is the on-demand delivery of computing resources — servers, storage, databases, networking,
+            software, analytics, and intelligence — over the internet with pay-as-you-go pricing. Instead of buying and
+            maintaining physical data centres, you rent exactly what you need, when you need it.</p>
+
+          <h4>The five essential characteristics</h4>
+          <ul>
+            <li><strong>On-demand self-service:</strong> provision resources without human interaction from the provider.</li>
+            <li><strong>Broad network access:</strong> services are available over the network through standard devices.</li>
+            <li><strong>Resource pooling:</strong> providers pool resources to serve many customers (multi-tenancy).</li>
+            <li><strong>Rapid elasticity:</strong> scale out and scale in automatically based on demand.</li>
+            <li><strong>Measured service:</strong> usage is metered, monitored, and billed transparently.</li>
+          </ul>
+
+          <h4>Service models</h4>
+          <ul>
+            <li><strong>IaaS (Infrastructure as a Service):</strong> virtual machines, storage, and networks.
+              Examples: Amazon EC2, Azure Virtual Machines, Google Compute Engine.</li>
+            <li><strong>PaaS (Platform as a Service):</strong> managed runtime for deploying code without managing servers.
+              Examples: AWS Elastic Beanstalk, Azure App Service, Google App Engine.</li>
+            <li><strong>SaaS (Software as a Service):</strong> ready-to-use software over the internet.
+              Examples: Gmail, Microsoft 365, Salesforce, Google Drive.</li>
+          </ul>
+
+          <h4>Deployment models</h4>
+          <ul>
+            <li><strong>Public cloud:</strong> shared infrastructure owned by a provider.</li>
+            <li><strong>Private cloud:</strong> dedicated to one organisation, on-premises or hosted.</li>
+            <li><strong>Hybrid cloud:</strong> connects private and public environments with shared data and identity.</li>
+            <li><strong>Community cloud:</strong> shared by organisations with common requirements.</li>
+          </ul>
+
+          <h4>Benefits and trade-offs</h4>
+          <ul>
+            <li><strong>Benefits:</strong> lower upfront cost, global reach, elasticity, managed services, faster experiments.</li>
+            <li><strong>Trade-offs:</strong> ongoing costs, vendor lock-in, compliance, latency, and the need for strong security skills.</li>
+          </ul>
+
+          <h4>Key vocabulary</h4>
+          <ul>
+            <li><strong>Region:</strong> a geographic area containing multiple data centres.</li>
+            <li><strong>Availability Zone (AZ):</strong> isolated data centres within a region for fault tolerance.</li>
+            <li><strong>Edge:</strong> compute and caching close to users for low latency.</li>
+          </ul>
+
+          <h4>Check your understanding</h4>
+          <ol>
+            <li>Explain the difference between IaaS, PaaS, and SaaS with one example each.</li>
+            <li>Why does elasticity matter for an online exam portal?</li>
+            <li>List two reasons a company might choose a hybrid cloud.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 2 -->
+    <div class="module-box reveal" id="module-2">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🖥️ Module 2 — Virtualization &amp; Compute</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Virtualization basics</h4>
+          <p>Virtualization creates virtual versions of physical resources. A <strong>hypervisor</strong> allocates CPU,
+            memory, storage, and network to virtual machines (VMs).</p>
+          <ul>
+            <li><strong>Type 1 hypervisor:</strong> runs directly on hardware (bare metal) — e.g., AWS Nitro, VMware ESXi, Hyper-V.</li>
+            <li><strong>Type 2 hypervisor:</strong> runs on a host operating system — e.g., VirtualBox, VMware Workstation.</li>
+          </ul>
+
+          <h4>VMs versus containers</h4>
+          <ul>
+            <li><strong>VM:</strong> full operating system per instance; strong isolation but heavier startup and storage.</li>
+            <li><strong>Container:</strong> shares the host kernel; lightweight, fast, and portable — ideal for microservices.</li>
+          </ul>
+
+          <h4>Cloud compute services</h4>
+          <ul>
+            <li><strong>AWS:</strong> EC2, ECS, EKS, Lambda, Fargate</li>
+            <li><strong>Azure:</strong> Virtual Machines, AKS, Container Apps, Functions</li>
+            <li><strong>Google Cloud:</strong> Compute Engine, GKE, Cloud Run, Cloud Functions</li>
+          </ul>
+
+          <h4>Working with virtual machines</h4>
+          <p>Typical lifecycle: choose an image, pick an instance size, configure networking and storage, attach a key
+            pair, launch, connect, then stop or terminate.</p>
+          <pre class="code-block"># AWS CLI: launch a small Linux VM
+aws ec2 run-instances \
+  --image-id ami-0abcdef1234567890 \
+  --instance-type t3.micro \
+  --key-name my-key \
+  --security-group-ids sg-0123456789abcdef0
+
+# Connect over SSH
+ssh -i my-key.pem ec2-user@&lt;public-ip&gt;
+
+# Stop when finished to save cost
+aws ec2 stop-instances --instance-ids i-0123456789abcdef0</pre>
+
+          <h4>Scaling and availability</h4>
+          <ul>
+            <li><strong>Vertical scaling:</strong> move to a larger instance (scale up).</li>
+            <li><strong>Horizontal scaling:</strong> add more instances (scale out).</li>
+            <li><strong>Auto Scaling groups:</strong> automatically add or remove instances based on metrics.</li>
+            <li><strong>Load balancer:</strong> distributes traffic across healthy instances.</li>
+          </ul>
+
+          <h4>Containers in practice</h4>
+          <pre class="code-block"># Build and run a container locally
+docker build -t myapp:1.0 .
+docker run -d -p 8080:80 myapp:1.0
+
+# Push to a registry
+docker tag myapp:1.0 myregistry/myapp:1.0
+docker push myregistry/myapp:1.0</pre>
+
+          <h4>Check your understanding</h4>
+          <ol>
+            <li>When would you choose containers over virtual machines?</li>
+            <li>What is the purpose of an Auto Scaling group?</li>
+            <li>Explain scale up versus scale out with an example.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="module-box reveal" id="module-3">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>💾 Module 3 — Cloud Storage &amp; Databases</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Storage types</h4>
+          <ul>
+            <li><strong>Object storage:</strong> flat namespace for files with metadata and HTTP access.
+              Examples: Amazon S3, Azure Blob Storage, Google Cloud Storage.</li>
+            <li><strong>Block storage:</strong> virtual disks attached to VMs.
+              Examples: Amazon EBS, Azure Disk Storage, Google Persistent Disk.</li>
+            <li><strong>File storage:</strong> shared network file systems.
+              Examples: Amazon EFS, Azure Files, Google Filestore.</li>
+          </ul>
+
+          <h4>Storage classes and lifecycle</h4>
+          <p>Hot tiers are fast and more expensive; cold and archive tiers are cheaper but slower to retrieve. Lifecycle
+            rules automatically move objects between tiers or delete them after a set time.</p>
+          <ul>
+            <li>S3 Standard → S3 Infrequent Access → Glacier</li>
+            <li>Azure Hot → Cool → Archive</li>
+            <li>GCS Standard → Nearline → Coldline → Archive</li>
+          </ul>
+
+          <h4>Durability and availability</h4>
+          <p>Object storage is designed for very high durability through replication across multiple devices and
+            availability zones. Availability depends on the chosen class and region design.</p>
+
+          <h4>Database services</h4>
+          <ul>
+            <li><strong>Managed relational:</strong> Amazon RDS/Aurora, Azure SQL Database, Cloud SQL. Good for
+              transactions and structured data with ACID guarantees.</li>
+            <li><strong>NoSQL:</strong> Amazon DynamoDB, Azure Cosmos DB, Firestore, Bigtable. Good for flexible schemas
+              and massive scale.</li>
+            <li><strong>Data warehouses:</strong> Amazon Redshift, Azure Synapse, BigQuery. Columnar storage for analytics.</li>
+            <li><strong>Caching:</strong> Amazon ElastiCache, Azure Cache for Redis. Reduces database load for hot data.</li>
+          </ul>
+
+          <h4>Object storage from the CLI</h4>
+          <pre class="code-block"># Create a bucket and upload a file
+aws s3 mb s3://my-cloud-library-bucket
+aws s3 cp index.html s3://my-cloud-library-bucket/
+
+# Make it a static website
+aws s3 website s3://my-cloud-library-bucket/ \
+  --index-document index.html
+
+# Sync a folder and set a lifecycle rule later in the console</pre>
+
+          <h4>Backup and disaster recovery</h4>
+          <ul>
+            <li><strong>RPO (Recovery Point Objective):</strong> how much data you can afford to lose.</li>
+            <li><strong>RTO (Recovery Time Objective):</strong> how quickly you must recover.</li>
+            <li>Strategies: snapshots, cross-region replication, point-in-time recovery, and tested restore drills.</li>
+          </ul>
+
+          <h4>Check your understanding</h4>
+          <ol>
+            <li>Compare object, block, and file storage with one use case each.</li>
+            <li>Why are lifecycle rules useful for cost control?</li>
+            <li>What is the difference between RPO and RTO?</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="module-box reveal" id="module-4">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🔐 Module 4 — Cloud Networking &amp; Security</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Virtual networking</h4>
+          <p>A <strong>Virtual Private Cloud (VPC)</strong> is an isolated network inside a cloud region. You choose an IP
+            range, divide it into subnets, and control traffic with route tables and gateways.</p>
+          <ul>
+            <li><strong>Public subnet:</strong> has a route to the internet gateway.</li>
+            <li><strong>Private subnet:</strong> no direct inbound internet; outbound traffic goes through a NAT gateway.</li>
+            <li><strong>Route table:</strong> decides where traffic is forwarded.</li>
+            <li><strong>Security group:</strong> stateful virtual firewall for instances.</li>
+            <li><strong>Network ACL:</strong> stateless subnet-level filter.</li>
+          </ul>
+
+          <h4>Name resolution and delivery</h4>
+          <ul>
+            <li><strong>DNS:</strong> Amazon Route 53, Azure DNS, Cloud DNS.</li>
+            <li><strong>CDN:</strong> Amazon CloudFront, Azure Front Door, Cloud CDN for caching at edge locations.</li>
+            <li><strong>Load balancing:</strong> Application Load Balancer, Azure Load Balancer, Cloud Load Balancing.</li>
+          </ul>
+
+          <h4>Shared responsibility model</h4>
+          <p>The provider secures the cloud (physical facilities, hardware, hypervisor, managed service internals).
+            The customer secures what runs in the cloud (identity, data, configurations, applications, network rules).</p>
+
+          <h4>Identity and access management</h4>
+          <ul>
+            <li>Use <strong>least privilege</strong>: grant only the permissions required.</li>
+            <li>Prefer <strong>roles</strong> and temporary credentials over long-lived access keys.</li>
+            <li>Enforce <strong>MFA</strong> for all privileged accounts.</li>
+            <li>Rotate secrets and store them in a secrets manager, never in source code.</li>
+            <li>Use organisations, accounts, or subscriptions to separate environments.</li>
+          </ul>
+
+          <h4>Encryption and monitoring</h4>
+          <ul>
+            <li><strong>At rest:</strong> provider-managed or customer-managed keys via KMS.</li>
+            <li><strong>In transit:</strong> TLS for all public endpoints; private endpoints where possible.</li>
+            <li><strong>Logging:</strong> AWS CloudTrail, Azure Monitor, Google Cloud Audit Logs.</li>
+            <li><strong>Metrics and alerts:</strong> CloudWatch, Azure Monitor, Cloud Monitoring.</li>
+          </ul>
+
+          <h4>Common risks to avoid</h4>
+          <ul>
+            <li>Public storage buckets containing sensitive files.</li>
+            <li>Security groups open to <code>0.0.0.0/0</code> on SSH or database ports.</li>
+            <li>Hard-coded credentials in repositories.</li>
+            <li>Unpatched virtual machines and unused accounts.</li>
+          </ul>
+
+          <h4>Check your understanding</h4>
+          <ol>
+            <li>What is the difference between a security group and a network ACL?</li>
+            <li>Why should a database live in a private subnet?</li>
+            <li>Name three items that remain the customer's responsibility in the shared responsibility model.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="module-box reveal" id="module-5">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🚀 Module 5 — DevOps, Serverless &amp; Cloud Native</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>DevOps and CI/CD</h4>
+          <p>DevOps combines culture, automation, and measurement to deliver software faster and more reliably. A
+            typical pipeline builds, tests, scans, and deploys every change.</p>
+          <ul>
+            <li><strong>Source control:</strong> Git with pull requests and reviews.</li>
+            <li><strong>CI:</strong> GitHub Actions, GitLab CI, Jenkins, Azure Pipelines.</li>
+            <li><strong>CD:</strong> automated release to staging and production with rollback plans.</li>
+            <li><strong>Artifacts:</strong> container images, packages, and infrastructure templates.</li>
+          </ul>
+
+          <h4>Infrastructure as Code (IaC)</h4>
+          <p>Define cloud resources in versioned files so environments are repeatable and reviewable.</p>
+          <ul>
+            <li><strong>Terraform:</strong> multi-cloud, declarative HCL.</li>
+            <li><strong>AWS CloudFormation:</strong> native YAML/JSON stacks.</li>
+            <li><strong>Azure Bicep / ARM:</strong> native Azure templates.</li>
+            <li><strong>Pulumi:</strong> IaC in general-purpose languages.</li>
+          </ul>
+          <pre class="code-block"># A tiny Terraform example
+resource "aws_s3_bucket" "library" {
+  bucket = "my-cloud-library-bucket"
+}
+
+# Preview then apply
+terraform init
+terraform plan
+terraform apply</pre>
+
+          <h4>Serverless and event-driven design</h4>
+          <ul>
+            <li><strong>Functions as a Service:</strong> AWS Lambda, Azure Functions, Cloud Functions.</li>
+            <li><strong>Managed containers:</strong> AWS Fargate, Azure Container Apps, Cloud Run.</li>
+            <li><strong>Events and queues:</strong> SQS, SNS, EventBridge, Azure Service Bus, Pub/Sub.</li>
+            <li><strong>API layer:</strong> API Gateway or Application Gateway in front of services.</li>
+          </ul>
+
+          <h4>Cloud-native architecture</h4>
+          <ul>
+            <li>Microservices with clear boundaries and independent deployment.</li>
+            <li>Stateless services, externalised configuration, and health checks.</li>
+            <li>Observability through logs, metrics, and distributed traces.</li>
+            <li>Resilience with retries, timeouts, circuit breakers, and chaos testing.</li>
+          </ul>
+
+          <h4>Cost and the Well-Architected Framework</h4>
+          <p>The six pillars are operational excellence, security, reliability, performance efficiency, cost
+            optimisation, and sustainability. Review workloads against them regularly.</p>
+          <ul>
+            <li>Right-size instances and delete unused resources.</li>
+            <li>Use savings plans, reserved capacity, and spot instances where suitable.</li>
+            <li>Set budgets and alerts before experimenting.</li>
+          </ul>
+
+          <h4>Check your understanding</h4>
+          <ol>
+            <li>What problem does Infrastructure as Code solve?</li>
+            <li>Give two examples of event-driven cloud services.</li>
+            <li>List three ways to reduce a cloud bill without hurting reliability.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-wand">✦ 🪄 ✦</div>
+    <p class="footer-line">
+      <span class="detail-value" contenteditable="true" data-key="name">P.M.Swetha Shree</span> · Cloud Computing — Cloud Library
+    </p>
+    <p class="footer-line" style="font-size:0.75rem; margin-top:0.3rem;">
+      Crafted with ✨ magic
+    </p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cloud.js"></script>
+  <script>
+    function toggleModule(header) {
+      header.parentElement.classList.toggle('open');
+    }
+
+    // Open the module linked from the URL hash and scroll to it
+    window.addEventListener('DOMContentLoaded', function () {
+      var id = window.location.hash.replace('#', '');
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      setTimeout(function () {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    });
+  </script>
+</body>
+
+</html>

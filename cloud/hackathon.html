@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Hackathon — themes, timeline, rules, judging rubric, and starter stacks for a cloud computing hackathon.">
+  <title>Hackathon — Cloud Library</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cloud.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+
+<body>
+
+  <div id="page-load-overlay" class="page-load-overlay">
+    <span class="wand-icon">🪄</span>
+  </div>
+  <div id="magical-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="../index.html" class="brand">
+      <img src="../images/college-logo.png" alt="College Logo" class="nav-logo">
+      Cloud Library
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links compact" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html">Cloud Computing</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+          Subjects <span class="caret">▾</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html">☁️ Cloud Computing</a></li>
+          <li><a href="../data-science/index.html">🔬 Data Science</a></li>
+          <li><a href="../subjects.html">📚 All Subjects</a></li>
+        </ul>
+      </li>
+      <li><a href="hackathon.html" class="active">Hackathon</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills Learn</a></li>
+      <li><a href="careers.html">Careers</a></li>
+    </ul>
+    <a href="about.html" class="nav-profile-pic" title="About Me">
+      <img src="../images/profile.jpeg" alt="Profile" id="nav-profile-img">
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>🏆 Cloud Hackathon</h1>
+    <p>"Build something that lives in the sky."</p>
+    <div class="divider"><span>☁️</span></div>
+  </section>
+
+  <div class="page-shell">
+
+    <!-- Intro -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>⚡ The Quest</h2>
+      </div>
+      <div class="hack-grid">
+        <div class="hack-card">
+          <span class="hack-index">01</span>
+          <h3>Problem</h3>
+          <p>Pick a real problem — campus, community, or everyday life — and design a cloud-powered solution that can
+            scale from one user to thousands.</p>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">02</span>
+          <h3>Team</h3>
+          <p>Teams of 2–4. Recommended roles: a cloud builder, a developer, a designer, and a storyteller/presenter.</p>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">03</span>
+          <h3>Deliverable</h3>
+          <p>A working prototype deployed in the cloud, a public repository, a short architecture diagram, and a
+            3-minute demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>🎯 Themes</h2>
+      </div>
+      <div class="hack-grid">
+        <div class="hack-card">
+          <span class="hack-index">A</span>
+          <h3>Serverless Campus</h3>
+          <p>Event-driven tools for attendance, notices, room booking, or lost-and-found using functions and managed
+            databases.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill blue">Serverless</span><span class="pill">API</span>
+          </div>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">B</span>
+          <h3>Cloud for Good</h3>
+          <p>Disaster alerts, blood-donor matching, waste tracking, or crop advice built on reliable public cloud
+            services.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill green">Social Impact</span><span class="pill">Maps</span>
+          </div>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">C</span>
+          <h3>Data + AI in the Cloud</h3>
+          <p>Collect streaming data, store it in a managed warehouse, and expose a simple prediction or dashboard.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill blue">Analytics</span><span class="pill red">ML API</span>
+          </div>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">D</span>
+          <h3>Multi-Cloud Resilience</h3>
+          <p>Design a small app that survives a provider outage by replicating data or failing over to a second
+            region/provider.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill">HA</span><span class="pill blue">Failover</span>
+          </div>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">E</span>
+          <h3>Cost Wizard</h3>
+          <p>Build a budget watcher that tracks cloud spend, spots idle resources, and recommends savings.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill green">FinOps</span><span class="pill">Billing API</span>
+          </div>
+        </div>
+        <div class="hack-card">
+          <span class="hack-index">F</span>
+          <h3>Secure by Default</h3>
+          <p>Ship an app with identity, least-privilege roles, encrypted storage, and an audit trail from day one.</p>
+          <div class="pill-row" style="margin-top:0.7rem;">
+            <span class="pill red">Security</span><span class="pill">IAM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>🕰️ 24-Hour Timeline</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Hour 0 — Check-in &amp; Problem Pitch</h4>
+          <p>Teams register, collect free-tier accounts, and pitch the chosen theme in one sentence.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 1–3 — Architecture &amp; Scope</h4>
+          <p>Draw the architecture, list services, define the smallest demo that proves the idea, and split tasks.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 3–12 — Build Sprint 1</h4>
+          <p>Set up the repository, deploy a hello-world endpoint, and connect storage. Commit early and often.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 12–14 — Mentor Review</h4>
+          <p>Short stand-up with mentors: confirm scope, check security basics, and cut anything non-essential.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 14–21 — Build Sprint 2</h4>
+          <p>Finish the core flow, add a dashboard or demo data, write the README, and record a backup demo video.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 21–23 — Freeze &amp; Rehearse</h4>
+          <p>Deploy the final build, freeze code, prepare slides, and rehearse the 3-minute pitch twice.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Hour 23–24 — Demos &amp; Judging</h4>
+          <p>Live demo, architecture walkthrough, lessons learned, and awards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="reveal">
+      <div class="about-card">
+        <h2>📜 Rules of the Arena</h2>
+        <div class="module-rich">
+          <ul>
+            <li><strong>Original work only.</strong> Open-source libraries and templates are welcome if credited.</li>
+            <li><strong>Cloud-first.</strong> The core function must run on a public cloud service — not only on a
+              laptop.</li>
+            <li><strong>Free tier friendly.</strong> Stay inside free-tier limits; document estimated cost in the
+              README.</li>
+            <li><strong>Security basics.</strong> No secrets in the repository, no public buckets, and no open admin
+              ports.</li>
+            <li><strong>One repo per team.</strong> Include setup steps so judges can reproduce the deployment.</li>
+            <li><strong>Be kind.</strong> Collaboration over competition; help another team debug if you can.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Judging -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>⚖️ Judging Rubric</h2>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box"><span class="num">25%</span><span class="lbl">Problem Fit</span></div>
+        <div class="stat-box"><span class="num">25%</span><span class="lbl">Technical Depth</span></div>
+        <div class="stat-box"><span class="num">20%</span><span class="lbl">Cloud Architecture</span></div>
+        <div class="stat-box"><span class="num">15%</span><span class="lbl">Security &amp; Cost</span></div>
+        <div class="stat-box"><span class="num">15%</span><span class="lbl">Demo &amp; Story</span></div>
+      </div>
+    </section>
+
+    <!-- Starter stack -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>🧰 Starter Stack</h2>
+      </div>
+      <div class="about-card">
+        <div class="module-rich">
+          <p>A simple, free-tier-friendly reference architecture you can copy for almost any theme:</p>
+          <pre class="code-block">Static frontend   →  Cloud storage + CDN
+API layer         →  Serverless function / container app
+Database          →  Managed SQL or NoSQL (free tier)
+Auth              →  Managed identity service
+Files             →  Object storage with private access
+Monitoring        →  Provider logs + a simple dashboard
+CI/CD             →  Git push → automatic deploy</pre>
+          <p>Need ideas to build after the hackathon? Browse the <a href="projects.html">Projects</a> page and the
+            <a href="skills.html">Skills Learn</a> roadmap.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-wand">✦ 🪄 ✦</div>
+    <p class="footer-line"><span class="detail-value" contenteditable="true" data-key="name">P.M.Swetha Shree</span> · Cloud Computing — Cloud Library</p>
+    <p class="footer-line" style="font-size:0.75rem; margin-top:0.3rem;">Crafted with ✨ magic</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cloud.js"></script>
+</body>
+
+</html>

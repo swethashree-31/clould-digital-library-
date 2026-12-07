@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing Projects — beginner, intermediate, and advanced project ideas with tech stacks and deliverables.">
+  <title>Projects — Cloud Library</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cloud.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+
+<body>
+
+  <div id="page-load-overlay" class="page-load-overlay">
+    <span class="wand-icon">🪄</span>
+  </div>
+  <div id="magical-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="../index.html" class="brand">
+      <img src="../images/college-logo.png" alt="College Logo" class="nav-logo">
+      Cloud Library
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links compact" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html">Cloud Computing</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+          Subjects <span class="caret">▾</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html">☁️ Cloud Computing</a></li>
+          <li><a href="../data-science/index.html">🔬 Data Science</a></li>
+          <li><a href="../subjects.html">📚 All Subjects</a></li>
+        </ul>
+      </li>
+      <li><a href="hackathon.html">Hackathon</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="skills.html">Skills Learn</a></li>
+      <li><a href="careers.html">Careers</a></li>
+    </ul>
+    <a href="about.html" class="nav-profile-pic" title="About Me">
+      <img src="../images/profile.jpeg" alt="Profile" id="nav-profile-img">
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>🛠️ Cloud Projects</h1>
+    <p>"Learn the cloud by shipping something real."</p>
+    <div class="divider"><span>☁️</span></div>
+  </section>
+
+  <div class="page-shell">
+
+    <!-- Beginner -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>🌱 Beginner</h2>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Static Portfolio on Object Storage</h3>
+          <span class="project-level">Beginner · 1–2 days</span>
+          <p>Host your personal portfolio using only cloud storage and a CDN. Learn buckets, permissions, caching, and
+            custom domains.</p>
+          <ul>
+            <li>Create a private bucket and enable static website hosting</li>
+            <li>Attach a CDN and set cache headers</li>
+            <li>Add HTTPS through a managed certificate</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill">S3 / Blob / GCS</span><span class="pill blue">CloudFront / CDN</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Virtual Machine Web Server</h3>
+          <span class="project-level">Beginner · 2 days</span>
+          <p>Launch a Linux VM, harden SSH, install Nginx, and serve a small site. Practise the full instance
+            lifecycle.</p>
+          <ul>
+            <li>Configure a security group for ports 22 and 80 only</li>
+            <li>Attach a static IP and a startup script</li>
+            <li>Take a snapshot before making changes</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill">EC2 / Azure VM</span><span class="pill green">Linux</span><span class="pill blue">Nginx</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Serverless Contact Form</h3>
+          <span class="project-level">Beginner · 2–3 days</span>
+          <p>Replace a backend with a function that validates a form and sends an email, then store submissions in a
+            managed table.</p>
+          <ul>
+            <li>Expose a single POST endpoint</li>
+            <li>Validate and rate-limit input</li>
+            <li>Send email and log failures</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill blue">Lambda / Functions</span><span class="pill">API Gateway</span><span class="pill green">NoSQL</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Intermediate -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>⚙️ Intermediate</h2>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Dockerized Notes App</h3>
+          <span class="project-level">Intermediate · 3–4 days</span>
+          <p>Containerize a small notes application, push the image to a registry, and run it on a managed container
+            service.</p>
+          <ul>
+            <li>Write a multi-stage Dockerfile</li>
+            <li>Store the image in a private registry</li>
+            <li>Deploy with environment-based configuration</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill blue">Docker</span><span class="pill">ECR / ACR</span><span class="pill green">App Runner</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Photo Gallery with Managed Database</h3>
+          <span class="project-level">Intermediate · 4–5 days</span>
+          <p>Upload photos to object storage and store metadata in a managed database. Add user login and signed URLs
+            for private images.</p>
+          <ul>
+            <li>Direct-to-storage uploads with pre-signed URLs</li>
+            <li>Generate thumbnails with a background job</li>
+            <li>Role-based access for owners and viewers</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill">Object Storage</span><span class="pill blue">Managed SQL</span><span class="pill green">Auth</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>CI/CD Pipeline with Infrastructure as Code</h3>
+          <span class="project-level">Intermediate · 4 days</span>
+          <p>Turn a manual deployment into a repeatable pipeline: test, build, plan, apply, and deploy to staging on
+            every pull request.</p>
+          <ul>
+            <li>Store state securely and lock it</li>
+            <li>Run tests before applying changes</li>
+            <li>Add a manual approval gate for production</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill blue">GitHub Actions</span><span class="pill">Terraform</span><span class="pill green">Environments</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Real-Time Chat Service</h3>
+          <span class="project-level">Intermediate · 5 days</span>
+          <p>Build rooms and messages with WebSockets, keep presence in memory, and scale horizontally behind a load
+            balancer.</p>
+          <ul>
+            <li>Sticky sessions or a shared pub/sub channel</li>
+            <li>Store message history in a managed store</li>
+            <li>Add typing indicators and online status</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill">WebSockets</span><span class="pill red">Redis</span><span class="pill blue">Containers</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Cloud Cost Dashboard</h3>
+          <span class="project-level">Intermediate · 3–4 days</span>
+          <p>Pull billing data from provider APIs, identify idle or oversized resources, and show weekly saving
+            suggestions.</p>
+          <ul>
+            <li>Schedule a daily data pull</li>
+            <li>Flag untagged and unused resources</li>
+            <li>Email a cost summary to the team</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill green">FinOps</span><span class="pill blue">Billing API</span><span class="pill">Charts</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Advanced -->
+    <section class="reveal">
+      <div class="section-heading">
+        <h2>🚀 Advanced</h2>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Kubernetes Microservices Platform</h3>
+          <span class="project-level">Advanced · 1–2 weeks</span>
+          <p>Split an app into three services, deploy them to a managed cluster, and add autoscaling, health checks, and
+            rolling updates.</p>
+          <ul>
+            <li>Containerize services and publish images</li>
+            <li>Package manifests with Helm</li>
+            <li>Configure horizontal pod autoscaling</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill blue">Kubernetes</span><span class="pill">Helm</span><span class="pill green">Observability</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Multi-Region Disaster Recovery</h3>
+          <span class="project-level">Advanced · 1 week</span>
+          <p>Deploy an app in two regions with replicated data and a health-checked failover. Measure RTO and RPO with a
+            simulated outage.</p>
+          <ul>
+            <li>Cross-region database replication</li>
+            <li>Health checks and automatic DNS failover</li>
+            <li>Runbook and drill results in the README</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill red">High Availability</span><span class="pill blue">DNS Failover</span><span class="pill">Backups</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Streaming Data Pipeline &amp; Dashboard</h3>
+          <span class="project-level">Advanced · 1–2 weeks</span>
+          <p>Ingest events, land them in a data lake, transform with SQL, and publish a live dashboard for the class
+            project showcase.</p>
+          <ul>
+            <li>Queue or stream ingestion with retries</li>
+            <li>Partitioned storage for cheap queries</li>
+            <li>Managed warehouse + scheduled transforms</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill blue">Streaming</span><span class="pill green">Data Lake</span><span class="pill">BI Dashboard</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Secure Multi-Tenant SaaS</h3>
+          <span class="project-level">Advanced · 2 weeks</span>
+          <p>Build a small SaaS with tenant isolation, least-privilege roles, audit logs, and a WAF in front. Focus on
+            security-by-default.</p>
+          <ul>
+            <li>Tenant-scoped data access rules</li>
+            <li>Centralised identity and MFA</li>
+            <li>Encryption at rest and in transit</li>
+          </ul>
+          <div class="tech-row">
+            <span class="pill red">Security</span><span class="pill">IAM</span><span class="pill blue">WAF</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- How to ship -->
+    <section class="reveal">
+      <div class="about-card">
+        <h2>📦 How to Ship a Project Well</h2>
+        <div class="module-rich">
+          <ol>
+            <li><strong>Start from the demo.</strong> Write the one-sentence demo you want to show, then build only what
+              it needs.</li>
+            <li><strong>Deploy in week one.</strong> A small deployed app beats a large local one.</li>
+            <li><strong>Document cost.</strong> Note which services are free-tier and what would cost money at scale.</li>
+            <li><strong>Secure the defaults.</strong> Private storage, least privilege, and no secrets in Git.</li>
+            <li><strong>Write the README last.</strong> Architecture diagram, setup steps, screenshots, and lessons
+              learned.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-wand">✦ 🪄 ✦</div>
+    <p class="footer-line"><span class="detail-value" contenteditable="true" data-key="name">P.M.Swetha Shree</span> · Cloud Computing — Cloud Library</p>
+    <p class="footer-line" style="font-size:0.75rem; margin-top:0.3rem;">Crafted with ✨ magic</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cloud.js"></script>
+</body>
+
+</html>

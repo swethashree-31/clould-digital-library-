@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing Tools — providers, compute, storage, networking, DevOps, security, and monitoring tools.">
+  <title>Tools — Cloud Library</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cloud.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+
+<body>
+
+  <!-- Page Load Overlay -->
+  <div id="page-load-overlay" class="page-load-overlay">
+    <span class="wand-icon">🪄</span>
+  </div>
+
+  <!-- Magical Background -->
+  <div id="magical-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="index.html" class="brand">
+      <img src="../images/college-logo.png" alt="College Logo" class="nav-logo">
+      Cloud Library
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links compact" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html" class="active">Cloud Computing</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+          Subjects <span class="caret">▾</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html">☁️ Cloud Computing</a></li>
+          <li><a href="../data-science/index.html">🔬 Data Science</a></li>
+          <li><a href="../subjects.html">📚 All Subjects</a></li>
+        </ul>
+      </li>
+      <li><a href="hackathon.html">Hackathon</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills Learn</a></li>
+      <li><a href="careers.html">Careers</a></li>
+    </ul>
+    <a href="about.html" class="nav-profile-pic" title="About Me">
+      <img src="../images/profile.jpeg" alt="Profile" id="nav-profile-img">
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>🧰 Cloud Computing Tools</h1>
+    <p>"A cloud wizard is only as powerful as the tools they wield."</p>
+    <div class="divider"><span>☁️</span></div>
+  </section>
+
+  <div class="tools-container">
+
+    <!-- Search -->
+    <div class="tools-filter-bar reveal">
+      <input type="text" class="tools-search" id="tools-search"
+        placeholder="🔍 Search tools by name, provider, or category…">
+    </div>
+
+    <!-- ===== CLOUD PROVIDERS ===== -->
+    <section class="tool-category reveal">
+      <h2>🌐 Cloud Providers</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>Amazon Web Services (AWS)</h3>
+          <p class="tool-desc">The broadest cloud platform, with EC2, S3, RDS, Lambda, and hundreds of managed services.</p>
+          <div class="pill-row"><span class="pill">IaaS</span><span class="pill blue">Free tier</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Microsoft Azure</h3>
+          <p class="tool-desc">Enterprise-friendly cloud with strong integration for Windows, Microsoft 365, and Active Directory.</p>
+          <div class="pill-row"><span class="pill">IaaS</span><span class="pill blue">Free tier</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Google Cloud Platform</h3>
+          <p class="tool-desc">Known for data analytics, Kubernetes (GKE), BigQuery, and a generous free tier.</p>
+          <div class="pill-row"><span class="pill">IaaS</span><span class="pill blue">Free tier</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>IBM Cloud / Oracle Cloud</h3>
+          <p class="tool-desc">Alternative providers with strong enterprise, database, and always-free compute offerings.</p>
+          <div class="pill-row"><span class="pill">Enterprise</span><span class="pill green">Always free</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPUTE & CONTAINERS ===== -->
+    <section class="tool-category reveal">
+      <h2>🖥️ Compute &amp; Containers</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>Amazon EC2 / Azure VM / Compute Engine</h3>
+          <p class="tool-desc">Virtual machines you can size, start, stop, and scale. The workhorse of IaaS.</p>
+          <div class="pill-row"><span class="pill">VMs</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Docker</h3>
+          <p class="tool-desc">Build, ship, and run applications as portable containers with a consistent environment.</p>
+          <div class="pill-row"><span class="pill green">Containers</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Kubernetes</h3>
+          <p class="tool-desc">Container orchestration for scheduling, scaling, and self-healing workloads.</p>
+          <div class="pill-row"><span class="pill green">Orchestration</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>AWS Lambda / Azure Functions</h3>
+          <p class="tool-desc">Run code on demand without managing servers; pay only for execution time.</p>
+          <div class="pill-row"><span class="pill blue">Serverless</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STORAGE & DATABASES ===== -->
+    <section class="tool-category reveal">
+      <h2>💾 Storage &amp; Databases</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>Amazon S3 / Azure Blob / Cloud Storage</h3>
+          <p class="tool-desc">Durable object storage for files, backups, media, and static websites.</p>
+          <div class="pill-row"><span class="pill">Object storage</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Amazon RDS / Azure SQL / Cloud SQL</h3>
+          <p class="tool-desc">Managed relational databases with automated backups and patching.</p>
+          <div class="pill-row"><span class="pill">SQL</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>DynamoDB / Cosmos DB / Firestore</h3>
+          <p class="tool-desc">Managed NoSQL databases for flexible schemas and global scale.</p>
+          <div class="pill-row"><span class="pill">NoSQL</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Redis / Memcached</h3>
+          <p class="tool-desc">In-memory caches that reduce database load and speed up responses.</p>
+          <div class="pill-row"><span class="pill green">Caching</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NETWORKING ===== -->
+    <section class="tool-category reveal">
+      <h2>🌐 Networking &amp; Delivery</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>VPC / Virtual Network</h3>
+          <p class="tool-desc">Isolated networks with subnets, route tables, gateways, and firewall rules.</p>
+          <div class="pill-row"><span class="pill">Network</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>CloudFront / Front Door / Cloud CDN</h3>
+          <p class="tool-desc">Content delivery networks that cache static content close to users.</p>
+          <div class="pill-row"><span class="pill blue">CDN</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Route 53 / Azure DNS / Cloud DNS</h3>
+          <p class="tool-desc">Managed DNS with health checks and routing policies.</p>
+          <div class="pill-row"><span class="pill">DNS</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Load Balancers</h3>
+          <p class="tool-desc">Distribute traffic across healthy targets and terminate TLS.</p>
+          <div class="pill-row"><span class="pill">Traffic</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEVOPS & IAC ===== -->
+    <section class="tool-category reveal">
+      <h2>🚀 DevOps &amp; Infrastructure as Code</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>Terraform</h3>
+          <p class="tool-desc">Declarative multi-cloud infrastructure with plan, apply, and destroy workflows.</p>
+          <div class="pill-row"><span class="pill green">IaC</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>AWS CloudFormation / Azure Bicep</h3>
+          <p class="tool-desc">Native infrastructure templates for repeatable provider deployments.</p>
+          <div class="pill-row"><span class="pill green">IaC</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>GitHub Actions / GitLab CI</h3>
+          <p class="tool-desc">Automate build, test, scan, and deployment pipelines from your repository.</p>
+          <div class="pill-row"><span class="pill blue">CI/CD</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Ansible</h3>
+          <p class="tool-desc">Agentless configuration management for servers and network devices.</p>
+          <div class="pill-row"><span class="pill">Automation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECURITY & MONITORING ===== -->
+    <section class="tool-category reveal">
+      <h2>🔐 Security &amp; Monitoring</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>IAM</h3>
+          <p class="tool-desc">Users, groups, roles, and policies that enforce least-privilege access.</p>
+          <div class="pill-row"><span class="pill red">Security</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>AWS KMS / Azure Key Vault</h3>
+          <p class="tool-desc">Managed key and secret storage for encryption at rest and in transit.</p>
+          <div class="pill-row"><span class="pill red">Security</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>CloudWatch / Azure Monitor</h3>
+          <p class="tool-desc">Metrics, logs, dashboards, and alarms for cloud workloads.</p>
+          <div class="pill-row"><span class="pill blue">Monitoring</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>CloudTrail / Activity Log</h3>
+          <p class="tool-desc">Audit every API call for investigation and compliance.</p>
+          <div class="pill-row"><span class="pill blue">Audit</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEARNING ===== -->
+    <section class="tool-category reveal">
+      <h2>🎓 Learning Platforms</h2>
+      <div class="card-grid">
+        <div class="tool-card">
+          <h3>AWS Skill Builder</h3>
+          <p class="tool-desc">Free digital courses and labs aligned with AWS certifications.</p>
+          <div class="pill-row"><span class="pill green">Free</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Microsoft Learn</h3>
+          <p class="tool-desc">Hands-on learning paths for Azure, with sandbox environments.</p>
+          <div class="pill-row"><span class="pill green">Free</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>Google Cloud Skills Boost</h3>
+          <p class="tool-desc">Labs and skill badges for Google Cloud technologies.</p>
+          <div class="pill-row"><span class="pill green">Free tier</span></div>
+        </div>
+        <div class="tool-card">
+          <h3>KodeKloud / A Cloud Guru</h3>
+          <p class="tool-desc">Practice labs and courses for Kubernetes, Linux, and cloud certifications.</p>
+          <div class="pill-row"><span class="pill">Paid</span></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-wand">✦ 🪄 ✦</div>
+    <p class="footer-line">
+      <span class="detail-value" contenteditable="true" data-key="name">P.M.Swetha Shree</span> · Cloud Computing — Cloud Library
+    </p>
+    <p class="footer-line" style="font-size:0.75rem; margin-top:0.3rem;">
+      Crafted with ✨ magic
+    </p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cloud.js"></script>
+  <script>
+    // Simple live search across tool cards
+    document.addEventListener('DOMContentLoaded', function () {
+      var input = document.getElementById('tools-search');
+      if (!input) return;
+      var cards = document.querySelectorAll('.tool-card');
+      input.addEventListener('input', function () {
+        var q = input.value.toLowerCase().trim();
+        cards.forEach(function (card) {
+          card.style.display = card.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

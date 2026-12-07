@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing Lab Experiments — ten guided, free-tier friendly hands-on labs with commands and deliverables.">
+  <title>Lab Experiments — Cloud Library</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cloud.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+
+<body>
+
+  <div id="page-load-overlay" class="page-load-overlay">
+    <span class="wand-icon">🪄</span>
+  </div>
+  <div id="magical-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="../index.html" class="brand">
+      <img src="../images/college-logo.png" alt="College Logo" class="nav-logo">
+      Cloud Library
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links compact" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html" class="active">Cloud Computing</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+          Subjects <span class="caret">▾</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html">☁️ Cloud Computing</a></li>
+          <li><a href="../data-science/index.html">🔬 Data Science</a></li>
+          <li><a href="../subjects.html">📚 All Subjects</a></li>
+        </ul>
+      </li>
+      <li><a href="hackathon.html">Hackathon</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills Learn</a></li>
+      <li><a href="careers.html">Careers</a></li>
+    </ul>
+    <a href="about.html" class="nav-profile-pic" title="About Me">
+      <img src="../images/profile.jpeg" alt="Profile" id="nav-profile-img">
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>🧪 Lab Experiments</h1>
+    <p>"Ten labs. One free tier. Real cloud skills."</p>
+    <div class="divider"><span>☁️</span></div>
+  </section>
+
+  <div class="modules-container">
+
+    <!-- Safety note -->
+    <div class="about-card reveal" style="margin-bottom:2rem;">
+      <h2>⚠️ Before You Begin</h2>
+      <div class="module-rich">
+        <p>Every experiment is designed for a free-tier account on AWS, Azure, or Google Cloud. Commands use the AWS
+          CLI as the reference; the equivalent console steps work the same way.</p>
+        <ul>
+          <li>Set a billing budget alert before creating any resource.</li>
+          <li>Use the smallest instance size and stop or terminate resources after each lab.</li>
+          <li>Never commit access keys, passwords, or private keys to a repository.</li>
+          <li>Write down each command and screenshot in your lab notebook.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Experiment 1 -->
+    <div class="module-box reveal open" id="exp-1">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🪣 Experiment 1 — Host a Static Website on Object Storage</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Create a bucket, upload a simple HTML page, and serve it through static website hosting.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a globally unique bucket in your nearest region.</li>
+            <li>Disable public access, then enable static hosting and attach a bucket policy for read access.</li>
+            <li>Upload <code>index.html</code> and <code>style.css</code>.</li>
+            <li>Open the website endpoint and confirm the page loads.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">aws s3 mb s3://my-cloud-lab-site
+aws s3 website s3://my-cloud-lab-site --index-document index.html
+aws s3 cp index.html s3://my-cloud-lab-site/
+aws s3 cp style.css s3://my-cloud-lab-site/</pre>
+          <h4>Deliverable</h4>
+          <p>A public URL, a screenshot of the bucket policy, and a note explaining why public read is required here
+            but should be avoided for data buckets.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 2 -->
+    <div class="module-box reveal" id="exp-2">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🖥️ Experiment 2 — Launch and Connect to a Virtual Machine</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Provision a Linux VM, connect over SSH, install a web server, and serve a custom page.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a key pair and a security group allowing SSH from your IP only and HTTP from anywhere.</li>
+            <li>Launch a small Linux instance.</li>
+            <li>Connect over SSH and install Nginx.</li>
+            <li>Replace the default page and open the public IP in a browser.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">ssh -i my-key.pem ec2-user@&lt;public-ip&gt;
+sudo yum update -y
+sudo yum install -y nginx
+sudo systemctl enable --now nginx
+echo "&lt;h1&gt;Hello from the cloud&lt;/h1&gt;" | sudo tee /usr/share/nginx/html/index.html</pre>
+          <h4>Deliverable</h4>
+          <p>A screenshot of the page in a browser and the security-group rules with a one-line explanation of each.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 3 -->
+    <div class="module-box reveal" id="exp-3">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🔐 Experiment 3 — IAM Users, Groups, and Least Privilege</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Create a read-only user, verify the permission boundary, and test what the user cannot do.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a group named <code>ReadOnlyLab</code> and attach a read-only policy.</li>
+            <li>Create a user, add them to the group, and enable MFA on the root account.</li>
+            <li>Configure a named CLI profile for the user.</li>
+            <li>Try to create a bucket — confirm access is denied.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">aws iam create-group --group-name ReadOnlyLab
+aws iam attach-group-policy --group-name ReadOnlyLab \
+  --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess
+aws configure --profile readonly
+aws s3 ls --profile readonly
+aws s3 mb s3://should-fail-lab --profile readonly</pre>
+          <h4>Deliverable</h4>
+          <p>The denial output, the attached policy ARN, and a short note on why least privilege reduces blast radius.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 4 -->
+    <div class="module-box reveal" id="exp-4">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🌐 Experiment 4 — Build a Virtual Network with Public and Private Subnets</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Create a VPC, split it into public and private subnets, and control traffic with route tables.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a VPC with a /16 CIDR block.</li>
+            <li>Create two public and two private subnets across availability zones.</li>
+            <li>Attach an internet gateway to the public route table.</li>
+            <li>Add a NAT gateway for outbound access from private subnets.</li>
+            <li>Verify public resources are reachable and private ones are not.</li>
+          </ol>
+          <h4>Deliverable</h4>
+          <p>A diagram of the VPC and a table showing which subnet can reach the internet and why.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 5 -->
+    <div class="module-box reveal" id="exp-5">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>💾 Experiment 5 — Managed Database with Backup and Restore</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Create a managed database, insert sample rows, take a snapshot, delete a row, and restore it.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a small managed SQL instance in a private subnet.</li>
+            <li>Connect from a bastion or approved client and create a table.</li>
+            <li>Insert rows, then take a manual snapshot.</li>
+            <li>Delete a row, restore the snapshot, and verify the row returns.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">CREATE TABLE students (id INT PRIMARY KEY, name TEXT);
+INSERT INTO students VALUES (1, 'Swetha'), (2, 'Ravi');
+-- take a snapshot from the console or CLI
+DELETE FROM students WHERE id = 2;
+-- restore the snapshot and re-run:
+SELECT * FROM students;</pre>
+          <h4>Deliverable</h4>
+          <p>Query output before and after restore, and a note on the difference between RTO and RPO.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 6 -->
+    <div class="module-box reveal" id="exp-6">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🐳 Experiment 6 — Docker Image and a Private Registry</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Containerize a small app, run it locally, push it to a private registry, and pull it elsewhere.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Write a multi-stage Dockerfile for the app.</li>
+            <li>Build and tag the image with the registry URL.</li>
+            <li>Authenticate, push, then pull the image on a clean machine.</li>
+            <li>Run the container behind a reverse proxy.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">docker build -t my-app:1.0 .
+docker tag my-app:1.0 &lt;registry&gt;/my-app:1.0
+docker login &lt;registry&gt;
+docker push &lt;registry&gt;/my-app:1.0
+docker run -p 8080:80 &lt;registry&gt;/my-app:1.0</pre>
+          <h4>Deliverable</h4>
+          <p>The image digest, a screenshot of the registry, and the Dockerfile with comments.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 7 -->
+    <div class="module-box reveal" id="exp-7">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>☸️ Experiment 7 — Deploy to a Managed Kubernetes Cluster</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Create a small cluster, deploy two replicas, expose them, and watch a rolling update.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a managed cluster with two worker nodes.</li>
+            <li>Apply a Deployment and a Service manifest.</li>
+            <li>Scale to four replicas and observe pod placement.</li>
+            <li>Update the image tag and watch the rolling update.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get pods -w
+kubectl scale deployment my-app --replicas=4
+kubectl set image deployment/my-app my-app=my-app:2.0
+kubectl rollout status deployment/my-app</pre>
+          <h4>Deliverable</h4>
+          <p>Screenshots of pods during rollout and a short explanation of readiness probes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 8 -->
+    <div class="module-box reveal" id="exp-8">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>⚡ Experiment 8 — Serverless Function Behind an API</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Write a function that validates input and writes to a managed table, then expose it through an HTTP API.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Create a function with a least-privilege role.</li>
+            <li>Add a POST route with request validation.</li>
+            <li>Test with curl, including an invalid payload.</li>
+            <li>Check logs and metrics after the test.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">curl -X POST https://&lt;api-id&gt;.execute-api.&lt;region&gt;.amazonaws.com/prod/message \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Swetha","message":"Hello cloud"}'
+
+# invalid request should return 400
+curl -X POST https://&lt;api-id&gt;.execute-api.&lt;region&gt;.amazonaws.com/prod/message \
+  -H "Content-Type: application/json" -d '{}'</pre>
+          <h4>Deliverable</h4>
+          <p>Both responses, a screenshot of the function logs, and the IAM policy attached to the function.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 9 -->
+    <div class="module-box reveal" id="exp-9">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🧱 Experiment 9 — Infrastructure as Code with Terraform</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Describe one bucket and one VM in Terraform, apply it, then destroy it cleanly.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Initialise a project with a remote state backend.</li>
+            <li>Write resources with variables and outputs.</li>
+            <li>Run plan, review changes, and apply.</li>
+            <li>Destroy everything and confirm no resources remain.</li>
+          </ol>
+          <h4>Commands</h4>
+          <pre class="code-block">terraform init
+terraform fmt
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+terraform destroy</pre>
+          <h4>Deliverable</h4>
+          <p>The plan output, a screenshot of the created resources, and a note on why remote state needs locking.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiment 10 -->
+    <div class="module-box reveal" id="exp-10">
+      <div class="module-box-header" onclick="toggleModule(this)">
+        <h3>🔁 Experiment 10 — CI/CD Pipeline for a Cloud App</h3>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="module-box-content">
+        <div class="module-rich">
+          <h4>Objective</h4>
+          <p>Automate test, build, and deploy on every push, with a manual approval before production.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Add a workflow triggered by pull requests and main-branch pushes.</li>
+            <li>Run tests and a build job.</li>
+            <li>Deploy to staging automatically.</li>
+            <li>Require an approval environment before production.</li>
+            <li>Inject credentials through the platform secret store — never in code.</li>
+          </ol>
+          <h4>Deliverable</h4>
+          <p>A green pipeline run, a failed run with logs, and a screenshot of the production approval gate.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-wand">✦ 🪄 ✦</div>
+    <p class="footer-line"><span class="detail-value" contenteditable="true" data-key="name">P.M.Swetha Shree</span> · Cloud Computing — Cloud Library</p>
+    <p class="footer-line" style="font-size:0.75rem; margin-top:0.3rem;">Crafted with ✨ magic</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cloud.js"></script>
+  <script>
+    function toggleModule(header) {
+      header.parentElement.classList.toggle('open');
+    }
+
+    // Open the experiment linked from the URL hash
+    window.addEventListener('DOMContentLoaded', function () {
+      var id = window.location.hash.replace('#', '');
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      setTimeout(function () {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    });
+  </script>
+</body>
+
+</html>
